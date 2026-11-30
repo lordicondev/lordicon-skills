@@ -1,0 +1,17 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "com.lordicon/icons",
+    "title": "Lordicon",
+    "description": "Find Lordicon animated icons and put them into your projects: files, player and code.",
+    "version": "1.0.0",
+    "websiteUrl": "https://lordicon.com",
+    "repository": { "url": "https://github.com/lordicondev/lordicon-skills", "source": "github" },
+    "icons": [
+        {
+            "src": "https://lordicon.com/media/assets/favicon/android-chrome-512x512.png",
+            "mimeType": "image/png",
+            "sizes": ["512x512"]
+        }
+    ],
+    "remotes": [{ "type": "streamable-http", "url": "https://lordicon.com/mcp" }]
+}

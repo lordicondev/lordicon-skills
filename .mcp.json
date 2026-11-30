@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "lordicon": {
+            "type": "http",
+            "url": "https://lordicon.com/mcp"
+        }
+    }
+}

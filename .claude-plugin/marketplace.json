@@ -1,0 +1,12 @@
+{
+    "name": "lordicon",
+    "description": "Animated Lordicon icons for AI agents",
+    "owner": { "name": "Lordicon", "url": "https://lordicon.com" },
+    "plugins": [
+        {
+            "name": "lordicon",
+            "source": "./",
+            "description": "Animated Lordicon icons in your projects: the MCP server and a skill."
+        }
+    ]
+}

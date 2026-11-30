@@ -1,0 +1,168 @@
+# Lordicon for AI agents
+
+Ask your AI agent for animated [Lordicon](https://lordicon.com/) icons, and it puts them into
+your project: it finds the icons, saves the files, installs the player and writes the code,
+with triggers and states that fit each place.
+
+```
+Add animated icons to the navigation and the contact form.
+```
+
+Two parts, used together:
+
+- **The Lordicon MCP server**, `https://lordicon.com/mcp`: search, previews and downloads, with
+  your Lordicon account.
+- **The `lordicon` skill**: how to use the icons well - the workflow, the animation rules of
+  the Lordicon team, the players for each stack. Without it the agent still gets the essential
+  rules from the server.
+
+## Install
+
+### Claude Code
+
+```sh
+claude plugin marketplace add lordicondev/lordicon-skills
+claude plugin install lordicon@lordicon
+```
+
+The plugin brings both parts. Then run `/mcp`, pick `lordicon`, choose Authenticate and sign in
+with your Lordicon account.
+
+### Claude (claude.ai, Desktop)
+
+1. Customize > Connectors > Add > Add custom connector, with the URL `https://lordicon.com/mcp`.
+   Then Connect, and sign in with your Lordicon account.
+2. Download [lordicon.zip](https://github.com/lordicondev/lordicon-skills/releases/latest/download/lordicon.zip),
+   add it under Customize > Skills and turn it on.
+
+### VS Code
+
+Command Palette > "MCP: Add Server" > HTTP > `https://lordicon.com/mcp`, or in your MCP
+configuration:
+
+```json
+{ "servers": { "lordicon": { "type": "http", "url": "https://lordicon.com/mcp" } } }
+```
+
+Start the server and sign in with your Lordicon account.
+
+### Cursor
+
+In `~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project:
+
+```json
+{
+    "mcpServers": {
+        "lordicon": {
+            "url": "https://lordicon.com/mcp",
+            "auth": { "CLIENT_ID": "lordicon-connector" }
+        }
+    }
+}
+```
+
+Keep the `CLIENT_ID`: it is how Cursor signs in to Lordicon.
+
+### Other agents
+
+Connect `https://lordicon.com/mcp` (Streamable HTTP, OAuth 2.1 with PKCE). An agent that asks
+for a client id can use `lordicon-connector`, a public client that redirects to a loopback
+address. Give the agent the `skills/lordicon` folder as an
+[Agent Skill](https://agentskills.io/) if it takes them.
+
+## What you can ask
+
+| You ask                                                     | You get                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------- |
+| "Add animated icons to the navigation and the buttons."     | Icon files in the project, the player installed, the code.    |
+| "Build a landing page for a travel app, with icons."        | A new page with icons chosen and wired for each section.      |
+| "Show me Lordicon icons for notifications."                 | Matching icons with their states, and a preview sheet.        |
+| "The cart icon as SVG, #ff5a36, bold."                      | A static SVG for an e-mail, a favicon or a slide.             |
+| "Use the icons from my collection Wayfare."                 | The icons in the colours and stroke set on lordicon.com.      |
+| "Save the icons you used here as a collection 'Dashboard'." | A collection on your Lordicon account.                        |
+| "This page has many icons, make it load fast."              | Icons that load on first hover or in view, with still images. |
+
+Plain conversation: no exact words needed. Searching, previews and downloads change nothing on
+your account; the only thing the agent can change there is your collections.
+
+## How it works
+
+The agent picks the player for your project and saves the icons as files next to your code:
+`public/icons/` (SvelteKit `static/icons/`, React Native `assets/icons/`). Your site loads
+them from itself, not from Lordicon.
+
+| Project                                     | Player                                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| HTML, Vue, Angular, Svelte and other stacks | [`@lordicon/element`](https://www.npmjs.com/package/@lordicon/element)           |
+| React, Next.js                              | [`@lordicon/react`](https://www.npmjs.com/package/@lordicon/react)               |
+| React Native, Expo                          | [`@lordicon/react-native`](https://www.npmjs.com/package/@lordicon/react-native) |
+
+AI agents often remember the old Lordicon players (`lord-icon-element`, `cdn.lordicon.com`).
+The server and the skill give them the current ones, so the code works with today's packages.
+
+The server's tools:
+
+| Tool              | What it does                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| `icons_search`    | Finds icons by phrase or number, with families, styles and states; optional preview. |
+| `icon_download`   | Links to the files (JSON or SVG), the setup for your stack and the code per icon.    |
+| `collections`     | Your collections and the ones shared with you, with each icon's look.                |
+| `collection_save` | Creates a collection, renames it, adds and removes icons.                            |
+
+## Your account
+
+- A free account finds every icon and downloads the free ones; PRO icons are marked, and the
+  agent picks icons you can download. With PRO, all of them.
+- An icon from a collection a PRO member shared with you downloads on a free account too.
+- You need a confirmed e-mail address.
+- Disconnect any time on lordicon.com: Account > Settings > Connected applications. You can also
+  connect read-only, so the agent cannot save collections.
+
+Limits per minute: 120 points on a free account, 300 with PRO (a search costs 1, an icon in a
+download 1). A whole landing page takes about 20; when the limit is reached, the agent is told
+how long to wait.
+
+## Still images
+
+For a still of an icon before it plays (faster loading, see the table above), the skill
+renders it on your computer from the downloaded JSON, with the same player the page uses, so
+it matches the first frame exactly. The agent runs it for you; by hand, from your project's
+folder:
+
+```sh
+node path/to/lordicon/scripts/still.mjs public/icons/system-outline-193-bell.json
+```
+
+It writes `system-outline-193-bell.still.svg` beside the JSON. Node 20 or newer. Nothing is
+added to your project: the player and jsdom come from the project or a cache folder,
+`~/.cache/lordicon-still`.
+
+## Contents
+
+```
+skills/lordicon/SKILL.md            the skill
+skills/lordicon/references/         animation best practices, players, patterns
+skills/lordicon/scripts/still.mjs   still images of icons
+.claude-plugin/                     the Claude Code plugin and its marketplace
+.mcp.json                           the MCP server, for the plugin
+server.json                         the entry in the MCP Registry (com.lordicon/icons)
+```
+
+## Support
+
+Questions and problems: [lordicon.com/contact](https://lordicon.com/contact). Your data:
+[privacy policy](https://lordicon.com/privacy-policy).
+
+## Development
+
+- The rules in `SKILL.md` and the MCP server's own instructions are one list in two places:
+  change them together.
+- `SKILL.md` and the server's instructions name the current major versions of the players. On
+  a new major version, update both; for details the skill already sends the agent to the
+  installed package's `README.md` and `CHANGELOG.md`.
+- The skill for claude.ai, `lordicon.zip`, goes with each release. Build it from
+  `skills/`: `zip -r lordicon.zip lordicon`.
+
+## License
+
+[MIT](LICENSE)
