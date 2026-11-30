@@ -144,7 +144,8 @@ skills/lordicon/SKILL.md            the skill
 skills/lordicon/references/         animation best practices, players, patterns
 skills/lordicon/scripts/still.mjs   still images of icons
 .claude-plugin/                     the Claude Code plugin and its marketplace
-.mcp.json                           the MCP server, for the plugin
+.mcp.json                           the MCP server, for the Claude plugin
+.cursor-plugin/, mcp.json           the Cursor plugin and its MCP server
 server.json                         the entry in the MCP Registry (com.lordicon/icons)
 ```
 
@@ -160,6 +161,9 @@ Questions and problems: [lordicon.com/contact](https://lordicon.com/contact). Yo
 - `SKILL.md` and the server's instructions name the current major versions of the players. On
   a new major version, update both; for details the skill already sends the agent to the
   installed package's `README.md` and `CHANGELOG.md`.
+- The MCP server is set up twice: `.mcp.json` for Claude, `mcp.json` for Cursor with
+  `CLIENT_ID` (Cursor has no client metadata documents). Keep the URL and the versions in
+  `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` the same.
 - The skill for claude.ai, `lordicon.zip`, goes with each release. Build it from
   `skills/`: `zip -r lordicon.zip lordicon`.
 

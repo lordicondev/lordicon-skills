@@ -1,0 +1,12 @@
+{
+    "name": "lordicon",
+    "displayName": "Lordicon",
+    "version": "1.0.1",
+    "description": "Animated Lordicon icons in your projects: the Lordicon MCP server to find and download icons, and a skill for putting them in well.",
+    "author": { "name": "Lordicon", "url": "https://lordicon.com" },
+    "homepage": "https://lordicon.com",
+    "repository": "https://github.com/lordicondev/lordicon-skills",
+    "license": "MIT",
+    "keywords": ["icons", "animated icons", "lottie", "lordicon", "ui"],
+    "logo": ".claude-plugin/icon.png"
+}
