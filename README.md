@@ -109,6 +109,18 @@ The server's tools:
 | `collections`     | Your collections and the ones shared with you, with each icon's look.                |
 | `collection_save` | Creates a collection, renames it, adds and removes icons.                            |
 
+## Where it works
+
+The agent writes the icon files into your project, so it works best where it has both your
+project and the internet: Claude Code, Cursor or VS Code on your computer.
+
+Cloud sandboxes (Claude Code on the web, Claude with file creation) often let only a few hosts
+through, such as package registries. When the agent cannot download from lordicon.com there, it
+asks for the files inline instead: they come in the server's answer, packed, about 1 MB of icons
+an answer. You can also allow `lordicon.com` in the environment's network settings (Claude Code
+on the web: the environment's Network access, Allowed domains). Searching, previews and
+collections need no download and work everywhere.
+
 ## Your account
 
 - A free account finds every icon and downloads the free ones; PRO icons are marked, and the

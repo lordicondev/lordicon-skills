@@ -41,6 +41,13 @@ knowledge of the frameworks themselves (React, Vue, Next…) applies as usual.
    `"format": "svg"` for a still). Run the `save` commands as they are (the links work for 10
    minutes; past that, call again). Install and set up the player as `setup` says, once, and add
    `setup.css` to the global styles.
+
+   If the commands fail because the environment blocks the host (a 403 "host not allowed", a
+   host that does not resolve - common in cloud sandboxes), call `icon_download` again with
+   `inline: true`: the files come in the answer, JSON packed with its `sha256` (see `unpack`).
+   Write them with a script, check each `sha256`, and ask again for what is in `remaining`. Tell
+   the user they can allow the host in their environment's network settings instead. Never try
+   to get around the block.
 6. **Wire** each icon from its `use` snippet: trigger, target, state, colours, label - by the
    rules below. A state name comes only from that icon's `states` (in the search and download
    results) - never guessed.
