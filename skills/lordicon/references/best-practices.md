@@ -84,7 +84,7 @@ Avoid cutting an animation halfway through its movement unless intentionally tra
 - Respect the user's reduced-motion preferences, including `prefers-reduced-motion` on the web.
 - Provide a static alternative or simplified transition whenever motion is not essential.
 - Do not rely exclusively on animation or color to communicate important information, system states, or errors.
-- Ensure sufficient contrast between the icon and its background.
+- Ensure sufficient contrast between the icon and its background, with its own colours or the ones applied.
 - Provide accessible labels for meaningful icons and icon-only buttons.
 
 ## 7. Customization and visual hierarchy

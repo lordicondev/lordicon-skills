@@ -122,6 +122,12 @@ most products need little animation, and a calm page is a good result. Small, re
   `current-color` (`currentColor` in React) for one colour like the text, or the CSS variables
   `--lord-icon-primary`, `--lord-icon-secondary`. In React Native: `color`, or a
   `LordIconProvider` for the theme.
+- Check that every icon reads on the background it sits on, in the colours it will have there:
+  its own (`colors` in `icon_download` gives each value) or the ones you set. This matters most
+  on dark or coloured backgrounds and in a dark mode. If a colour would disappear, take one from
+  the theme (`current-color` for a single colour, `--lord-icon-<name>` per colour). If the icon
+  still reads poorly, choose another icon or style, or tell the user - never add outlines,
+  glows, shadows or filters to force it.
 - Size in CSS, as in `setup.css`, so nothing shifts before the player loads. Below about 24 px
   motion is hardly seen - a still icon is fine.
 - Screen readers skip icons. Give `aria-label` to an icon that means something on its own; an
@@ -204,6 +210,7 @@ Timings per scene length: [references/best-practices.md](references/best-practic
 - `loop-cycle` plays alone; `in-*` and `morph-*` are never looped forwards only.
 - Nothing loops without a reason; the page works and reads without animation.
 - Colours come from the theme; sizes are set in CSS; meaningful icons have labels.
+- Every icon reads on its own background, in the colours it has there.
 - Files are in the project, the player is installed, and the project builds.
 
 ## References - when to read them
