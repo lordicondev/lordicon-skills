@@ -1,4 +1,4 @@
-# Examples: icons in common controls
+# Examples: icons in common web controls
 
 **Optional.** Read this only when the user builds one of the controls below or asks for richer
 interaction. These are showcase pieces from

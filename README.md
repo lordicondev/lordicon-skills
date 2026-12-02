@@ -32,7 +32,7 @@ with your Lordicon account.
 
 1. Customize > Connectors > Add > Add custom connector, with the URL `https://lordicon.com/mcp`.
    Then Connect, and sign in with your Lordicon account.
-2. Download [lordicon.zip](https://github.com/lordicondev/lordicon-skills/releases/latest/download/lordicon.zip),
+2. Download [lordicon-skill.zip](https://github.com/lordicondev/lordicon-skills/releases/latest/download/lordicon-skill.zip),
    add it under Customize > Skills and turn it on.
 
 ### VS Code
@@ -153,7 +153,7 @@ added to your project: the player and jsdom come from the project or a cache fol
 
 ```
 skills/lordicon/SKILL.md            the skill
-skills/lordicon/references/         animation best practices, players, patterns
+skills/lordicon/references/         animation best practices, players, patterns for web controls
 skills/lordicon/scripts/still.mjs   still images of icons
 .claude-plugin/                     the Claude Code plugin and its marketplace
 .mcp.json                           the MCP server, for the Claude plugin
@@ -176,8 +176,9 @@ Questions and problems: [lordicon.com/contact](https://lordicon.com/contact). Yo
 - The MCP server is set up twice: `.mcp.json` for Claude, `mcp.json` for Cursor with
   `CLIENT_ID` (Cursor has no client metadata documents). Keep the URL and the versions in
   `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` the same.
-- The skill for claude.ai, `lordicon.zip`, goes with each release. Build it from
-  `skills/`: `zip -r lordicon.zip lordicon`.
+- The skill for claude.ai, `lordicon-skill.zip`, goes with each release. Build it from
+  `skills/`: `zip -r lordicon-skill.zip lordicon` - the folder inside stays `lordicon`, the
+  skill's name.
 
 ## License
 

@@ -1,6 +1,6 @@
 ---
 name: lordicon
-description: Put Lordicon animated icons into websites and apps: find, download, install the player, wire triggers, states, colours and labels. Use for animated icons, Lordicon or lord-icon.
+description: "Put Lordicon animated icons into websites and apps: find, download, install the player, wire triggers, states, colours and labels. Use for animated icons, Lordicon or lord-icon."
 ---
 
 # Lordicon icons in a project
@@ -222,4 +222,4 @@ A usual job needs none of them: this file and what `icon_download` returns (`set
 | --- | --- | --- |
 | [players.md](references/players.md) | exact syntax | You write more than `use` gives: `follow`, `sequence`, `intro`, refs and events, CSS states, React Native taps or `value`. Anything not there: the installed package's README (`node_modules/@lordicon/…/README.md`). |
 | [best-practices.md](references/best-practices.md) | the source of the rules above | Video, slides, GIFs; or a case the rules here do not settle. |
-| [patterns.md](references/patterns.md) | optional examples | The user builds one of the controls listed there (a password field, a rating, an accordion…) or asks for richer interaction. Showcase pieces, with more motion than most products need: take the wiring, not the amount. |
+| [patterns-web-controls.md](references/patterns-web-controls.md) | optional examples | Web pages and apps: the user builds one of the controls listed there (a password field, a rating, an accordion…) or asks for richer interaction. Showcase pieces, with more motion than most products need: take the wiring, not the amount. |
