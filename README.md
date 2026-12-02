@@ -1,8 +1,13 @@
-# Lordicon for AI agents
+# Animated Icons for AI Agents | Lordicon Skills
 
-Ask your AI agent for animated [Lordicon](https://lordicon.com/) icons, and it puts them into
-your project: it finds the icons, saves the files, installs the player and writes the code,
-with triggers and states that fit each place.
+Bring professionally animated icons to AI-generated websites, apps and user interfaces.
+
+Ask your AI agent for animated [Lordicon](https://lordicon.com/) icons, and it puts them directly into your project: it finds the right icons, saves the files, installs the player and writes the code, with triggers and animation states that fit each interaction.
+
+Powered by Agent Skills and the official Lordicon MCP server, it enables AI coding agents like Claude Code and Cursor to work with animated Lottie and static SVG icons.
+
+Build more expressive interfaces with ready-to-use animations, interactive triggers and motion design best practices.
+
 
 ```
 Add animated icons to the navigation and the contact form.
