@@ -1,3 +1,10 @@
+<a href="https://lordicon.com/?utm_source=github&utm_medium=readme&utm_campaign=mcp&utm_content=repo-banner">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lordicon-mcp-banner-dark.gif">
+        <img src=".github/assets/lordicon-mcp-banner-light.gif" width="100%" alt="Lordicon for AI agents: animated icons through the MCP server and the skill">
+    </picture>
+</a>
+
 # Animated Icons for AI Agents | Lordicon Skills
 
 Bring professionally animated icons to AI-generated websites, apps and user interfaces.
