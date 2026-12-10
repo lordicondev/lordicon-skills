@@ -1,7 +1,7 @@
 <a href="https://lordicon.com/?utm_source=github&utm_medium=readme&utm_campaign=mcp&utm_content=repo-banner">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lordicon-mcp-banner-dark.gif">
-        <img src=".github/assets/lordicon-mcp-banner-light.gif" width="100%" alt="Lordicon for AI agents: animated icons through the MCP server and the skill">
+        <source media="(prefers-color-scheme: dark)" srcset="https://media.lordicon.com/upload/files/lordicon-mcp-banner-dark.gif">
+        <img src="https://media.lordicon.com/upload/files/lordicon-mcp-banner-light.gif" width="100%" alt="Lordicon for AI agents: animated icons through the MCP server and the skill">
     </picture>
 </a>
 
@@ -169,7 +169,7 @@ skills/lordicon/references/         animation best practices, players, patterns 
 skills/lordicon/scripts/still.mjs   still images of icons
 .claude-plugin/                     the Claude Code plugin and its marketplace
 .mcp.json                           the MCP server, for the Claude plugin
-.cursor-plugin/, mcp.json           the Cursor plugin and its MCP server
+.cursor-plugin/                     the Cursor plugin, its MCP server in plugin.json
 server.json                         the entry in the MCP Registry (com.lordicon/icons)
 ```
 
@@ -185,9 +185,14 @@ Questions and problems: [lordicon.com/contact](https://lordicon.com/contact). Yo
 - `SKILL.md` and the server's instructions name the current major versions of the players. On
   a new major version, update both; for details the skill already sends the agent to the
   installed package's `README.md` and `CHANGELOG.md`.
-- The MCP server is set up twice: `.mcp.json` for Claude, `mcp.json` for Cursor with
-  `CLIENT_ID` (Cursor has no client metadata documents). Keep the URL and the versions in
-  `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` the same.
+- The MCP server is set up twice: `.mcp.json` for Claude, `mcpServers` in
+  `.cursor-plugin/plugin.json` for Cursor with `CLIENT_ID` (Cursor has no client metadata
+  documents). Keep the URL and the versions in `.claude-plugin/plugin.json` and
+  `.cursor-plugin/plugin.json` the same.
+- No `mcp.json` in the root and no large images in the repository: Anthropic's plugin
+  directory refuses the first from organizations that are not Verified, and flags an image
+  whose compressed bytes happen to read like a shell command. The README banners live on
+  media.lordicon.com for that reason.
 - The skill for claude.ai, `lordicon-skill.zip`, goes with each release. Build it from
   `skills/`: `zip -r lordicon-skill.zip lordicon` - the folder inside stays `lordicon`, the
   skill's name.

@@ -1,8 +1,0 @@
-{
-    "mcpServers": {
-        "lordicon": {
-            "url": "https://lordicon.com/mcp",
-            "auth": { "CLIENT_ID": "lordicon-connector" }
-        }
-    }
-}

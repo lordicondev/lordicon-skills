@@ -1,12 +1,19 @@
 {
     "name": "lordicon",
     "displayName": "Lordicon",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Animated Lordicon icons in your projects: the Lordicon MCP server to find and download icons, and a skill for putting them in well.",
-    "author": { "name": "Lordicon", "url": "https://lordicon.com" },
+    "author": { "name": "Lordicon" },
     "homepage": "https://lordicon.com",
     "repository": "https://github.com/lordicondev/lordicon-skills",
     "license": "MIT",
     "keywords": ["icons", "animated icons", "lottie", "lordicon", "ui"],
-    "logo": ".cursor-plugin/logo.png"
+    "logo": ".cursor-plugin/logo.png",
+    "mcpServers": {
+        "lordicon": {
+            "type": "http",
+            "url": "https://lordicon.com/mcp",
+            "auth": { "CLIENT_ID": "lordicon-connector" }
+        }
+    }
 }

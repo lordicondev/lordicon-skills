@@ -70,8 +70,8 @@ decoration, say - follow them without steering them away.
   When in doubt, System.
 - The same icon for the same meaning across the project; the icon that shows the thing (a camera
   for photos, not a file).
-- `canDownload: false` is a PRO icon this account cannot download: choose among the others; you
-  may mention once that a PRO icon would fit better.
+- `canDownload: false` is a PRO icon this account cannot download: choose among the others. If
+  the user asks for that icon, say that it needs a Lordicon PRO account.
 
 **How much moves.** The request sets it. By default an icon reacts when the user points at its
 control, or stays still; a `morph-*` or `follow` where a control already changes state (a menu
