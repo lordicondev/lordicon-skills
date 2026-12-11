@@ -1,7 +1,7 @@
 {
     "name": "lordicon",
     "displayName": "Lordicon",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "description": "Animated Lordicon icons in your projects: a skill for putting them in well. Add the Lordicon MCP server, which finds and downloads them, by hand (see the README).",
     "author": { "name": "Lordicon" },
     "homepage": "https://lordicon.com",
