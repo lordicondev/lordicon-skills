@@ -169,7 +169,7 @@ skills/lordicon/references/         animation best practices, players, patterns 
 skills/lordicon/scripts/still.mjs   still images of icons
 .claude-plugin/                     the Claude Code plugin and its marketplace
 .mcp.json                           the MCP server, for the Claude plugin
-.cursor-plugin/                     the Cursor plugin, its MCP server in plugin.json
+.cursor-plugin/                     the Cursor plugin: the skill (add the MCP server by hand, above)
 server.json                         the entry in the MCP Registry (com.lordicon/icons)
 ```
 
@@ -185,14 +185,16 @@ Questions and problems: [lordicon.com/contact](https://lordicon.com/contact). Yo
 - `SKILL.md` and the server's instructions name the current major versions of the players. On
   a new major version, update both; for details the skill already sends the agent to the
   installed package's `README.md` and `CHANGELOG.md`.
-- The MCP server is set up twice: `.mcp.json` for Claude, `mcpServers` in
-  `.cursor-plugin/plugin.json` for Cursor with `CLIENT_ID` (Cursor has no client metadata
-  documents). Keep the URL and the versions in `.claude-plugin/plugin.json` and
-  `.cursor-plugin/plugin.json` the same.
-- No `mcp.json` in the root and no large images in the repository: Anthropic's plugin
-  directory refuses the first from organizations that are not Verified, and flags an image
-  whose compressed bytes happen to read like a shell command. The README banners live on
-  media.lordicon.com for that reason.
+- The MCP server is set up once, in `.mcp.json`, for Claude. The Cursor plugin carries only
+  the skill: Cursor needs `CLIENT_ID` (it has no client metadata documents), and Anthropic's
+  plugin directory refused, from an organization that is not Verified, both a root `mcp.json`
+  and `mcpServers` in `.cursor-plugin/plugin.json`. Cursor users add the server by hand
+  (Cursor, above). Keep the server's URL the same everywhere (`.mcp.json`, `server.json`, this
+  README) and the versions in `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` the
+  same.
+- No large images in the repository: the plugin directory flags an image whose compressed
+  bytes happen to read like a shell command. The README banners live on media.lordicon.com
+  for that reason.
 - The skill for claude.ai, `lordicon-skill.zip`, goes with each release. Build it from
   `skills/`: `zip -r lordicon-skill.zip lordicon` - the folder inside stays `lordicon`, the
   skill's name.
